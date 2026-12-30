@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate &amp; Order TDSA Items | Tubac Dark Sky Association</title>
+  <style>
+    :root {
+      --bg-deep: #0b1120;
+      --bg-card: #131c31;
+      --bg-input: #0e1628;
+      --border: #263554;
+      --accent: #f59e0b;
+      --accent-hover: #fbbf24;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --success: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2rem 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .header img {
+      max-width: 110px;
+      height: auto;
+      margin-bottom: 0.75rem;
+    }
+
+    .header h1 {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+    }
+
+    .tax-badge {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 620px;
+      margin: 0.5rem auto;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin: 1.25rem 0 0.75rem;
+      color: #e2e8f0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .donation-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .preset-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: var(--accent);
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(38, 53, 84, 0.6);
+      gap: 1rem;
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-info {
+      font-size: 0.95rem;
+    }
+
+    .item-price {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+
+    .item-qty {
+      width: 80px !important;
+      text-align: center;
+    }
+
+    .shirt-preview {
+      display: inline-block;
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+      font-size: 0.9rem;
+      text-decoration: underline;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+      padding: 0.5rem 0;
+      cursor: pointer;
+    }
+
+    .hidden { display: none; }
+
+    .summary-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin: 1rem 0;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .checkbox-row input {
+      margin-top: 0.25rem;
+      transform: scale(1.15);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.95rem;
+      background: var(--accent);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn[aria-disabled="true"] { opacity:.65; }
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .back-link { display:block;text-align:left;color:var(--accent);margin-bottom:1rem; }
+    [hidden] { display:none !important; }
+    body { font-size:16px; }
+    .hint,.header p,.footer-note { font-size:1rem; }
+    fieldset { margin:0;padding:0;border:0; }
+    legend { font-weight:600;margin-bottom:.5rem; }
+    input:not([type=radio]):not([type=checkbox]),textarea { font:inherit; }
+    textarea { width:100%;padding:.75rem;border-radius:8px;background:var(--bg-input);color:var(--text-main);border:1px solid var(--border); }
+    input:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible { outline:3px solid var(--accent);outline-offset:3px; }
+    #selected-items { padding-left:1.25rem;margin:0 0 1rem; }
+    #selected-items:empty { display:none; }
+    #form-error { color:#fecaca; }
+    #review-text { white-space:pre-wrap;overflow-wrap:anywhere;font:inherit; }
+    .review-actions { display:flex;gap:.75rem;flex-wrap:wrap; }
+    .review-actions button { font:inherit;padding:.65rem 1rem;background:var(--bg-input);color:var(--text-main);border:1px solid var(--border);border-radius:8px;cursor:pointer; }
+    .review-actions a { display:block;text-align:center;text-decoration:none; }
+    .summary-line { gap:1rem; }
+    .summary-line span:last-child { text-align:right; }
+    .footer-note a { color:var(--accent); }
+    @media(max-width:450px) { .card,.header { padding:1.1rem; } .item-row { gap:.5rem; } .item-qty { width:65px!important; } }
+    .payment-options {border:1px solid var(--border, #334155);border-radius:8px;padding:16px;margin:20px 0;}
+    .payment-options legend {font-weight:700;color:var(--accent, #f4b942);padding:0 6px;}
+    .payment-options label {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;cursor:pointer;}
+    .payment-options input {width:auto;accent-color:#f4b942;}
+    .payment-options span {font-size:.85rem;color:#aebbd0;}
+      .shirt-order-layout {display:grid;grid-template-columns:155px minmax(0,1fr);gap:24px;align-items:start;margin:20px 0 28px;}
+    .shirt-selections {min-width:0;}
+    .shirt-selections h3:first-child {margin-top:0;}
+    .product-picture {display:block;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:white;}
+    .product-picture img {display:block;width:100%;height:130px;object-fit:contain;}
+    .shirt-picture img {height:auto;}
+    .sticker-picture {background:#000;}
+    .pictured-item {display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:18px;padding:18px 0;}
+    .item-info {min-width:0;overflow-wrap:anywhere;}
+    @media(max-width:560px){
+      .shirt-order-layout {grid-template-columns:1fr;gap:20px;}
+      .shirt-picture {width:150px;justify-self:center;}
+      .pictured-item {grid-template-columns:75px minmax(0,1fr) 65px;gap:10px;}
+      .product-picture img {height:100px;}
+      .shirt-picture img {height:auto;}
+      .pictured-item .item-qty {width:65px!important;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="assets/tubac-logo-mmt.png" alt="Tubac Dark Sky Association Logo" />
+      <div><span class="tax-badge">501(c)(3) Nonprofit Organization</span></div>
+      <a class="back-link" href="index.html">Back to TDSA</a><h1>Tubac Dark Sky Association Donation &amp; Order Form</h1>
+      <p>
+        Tubac Dark Sky Association (TDSA) is a registered 501(c)(3) nonprofit organization.
+        General donations are tax-deductible to the full extent permitted by law. For merchandise
+        orders, only the amount paid above the fair market value of the items received is tax-deductible.
+      </p>
+      <p>
+        Support our work with a tax-deductible donation or by ordering T-shirts, red flashlights
+        for night visibility, and premium stickers.
+      </p>
+    </header>
+
+    <div id="payment-result" class="card" role="status" hidden></div>
+    <form id="tdsaForm" novalidate>
+      <!-- 1. CONTACT INFORMATION -->
+      <section class="card">
+        <h2>1. Contact Information</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required />
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="email">Primary Email Address *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div class="field">
+            <label for="verifyEmail">Verify Email *</label>
+            <input type="email" id="verifyEmail" name="verifyEmail" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone *</label>
+          <input type="tel" id="phone" name="phone" required />
+          <div class="hint">Used to arrange pickup or shipping and process your payment.</div>
+        </div>
+      </section>
+
+      <!-- 2. TAX-DEDUCTIBLE DONATION -->
+      <section class="card">
+        <h2>2. Tax-Deductible General Donation</h2>
+        <div class="donation-presets">
+          <button type="button" class="preset-btn" data-amount="25">$25</button>
+          <button type="button" class="preset-btn" data-amount="50">$50</button>
+          <button type="button" class="preset-btn" data-amount="100">$100</button>
+          <button type="button" class="preset-btn" data-amount="250">$250</button>
+          <button type="button" class="preset-btn active" data-amount="0">Custom / None</button>
+        </div>
+        <div class="field">
+          <label for="donationAmount">Donation Amount ($ USD)</label>
+          <input type="number" id="donationAmount" name="donationAmount" min="0" max="1000000" step="0.01" value="0" />
+        </div>
+      </section>
+
+      <!-- 3. MERCHANDISE -->
+      <section class="card">
+        <h2>3. Tubac Dark Sky Merchandise</h2>
+        <p class="hint">100% Cotton T-Shirt with Tubac Dark Sky Logo on front chest.</p>
+        <div class="shirt-order-layout">
+          <a class="product-picture shirt-picture" href="assets/tdsa-tshirt.png" target="_blank" rel="noopener" aria-label="View TDSA T-shirt at full size"><img src="assets/tdsa-tshirt.png" alt="Black TDSA T-shirt with the Tubac Dark Sky Association logo" width="259" height="291" loading="lazy"></a>
+          <div class="shirt-selections">
+            <h3>Black T-Shirts</h3>
+            <div id="black-shirts"></div>
+            <h3>Navy Blue T-Shirts</h3>
+            <div id="navy-shirts"></div>
+          </div>
+        </div>
+
+        <h3>Other Dark Sky Items</h3>
+        <div id="other-items"></div>
+      </section>
+
+      <section class="card" id="delivery-section">
+        <h2>4. Pickup or Shipping</h2>
+        <p class="hint">Local pickup in Tubac is free. We will contact you to arrange it. Published shirt shipping rates are $8 for one shirt, $12 for two, and $20 for four or more. Three shirts or an accessories-only order require a shipping quote.</p>
+        <fieldset class="radio-group"><legend>Delivery method</legend>
+          <label><input type="radio" name="delivery" value="pickup" checked> Local pickup in Tubac — no charge</label>
+          <label><input type="radio" name="delivery" value="ship"> Ship my order</label>
+        </fieldset>
+        <p id="shipping-note" class="hint" aria-live="polite"></p>
+        <div id="shipping-address" hidden>
+          <div class="field"><label for="address1">Street address *</label><input type="text" id="address1" name="address1" autocomplete="address-line1"></div>
+          <div class="field"><label for="address2">Apartment or address line 2</label><input type="text" id="address2" name="address2" autocomplete="address-line2"></div>
+          <div class="grid-2"><div class="field"><label for="city">City *</label><input type="text" id="city" name="city" autocomplete="address-level2"></div><div class="field"><label for="region">State or province *</label><input type="text" id="region" name="region" autocomplete="address-level1"></div></div>
+          <div class="grid-2"><div class="field"><label for="postal">ZIP or postal code *</label><input type="text" id="postal" name="postal" autocomplete="postal-code"></div><div class="field"><label for="country">Country *</label><input type="text" id="country" name="country" value="United States" autocomplete="country-name"></div></div>
+          <p class="hint">Shipping outside the United States requires a quote.</p>
+        </div>
+      </section>
+      <section class="card">
+        <h2>5. Review Your Donation and Order</h2>
+        <div class="field"><label for="notes">Order notes or questions</label><textarea id="notes" name="notes" rows="3" maxlength="400"></textarea></div>
+        <label class="checkbox-row"><input id="coverFees" type="checkbox">Include an additional 3% contribution to help cover processing costs.</label>
+        <div class="summary-box" aria-live="polite" aria-atomic="true">
+          <ul id="selected-items"></ul>
+          <div class="summary-line"><span>General donation</span><span id="donation-total">$0.00</span></div>
+          <div class="summary-line"><span>Merchandise</span><span id="merchandise-total">$0.00</span></div>
+          <div class="summary-line"><span>Shipping</span><span id="shipping-total">$0.00</span></div>
+          <div class="summary-line"><span>Additional contribution</span><span id="fee-total">$0.00</span></div>
+          <div class="summary-total"><span id="total-label">Total</span><output id="grand-total">$0.00</output></div>
+        </div>
+        <p id="form-error" role="alert" hidden></p>
+        <button id="review-button" class="submit-btn" type="submit">Review donation and order</button>
+        <noscript><p>This form needs JavaScript for item selection and totals. Please email <a href="mailto:tubacdsa@gmail.com">tubacdsa@gmail.com</a> for help.</p></noscript>
+      </section>
+    </form>
+    <section id="order-review" class="card" hidden aria-labelledby="review-heading">
+      <h2 id="review-heading" tabindex="-1">Your Order Summary</h2>
+      <pre id="review-text"></pre>
+      <fieldset id="payment-options" class="payment-options">
+        <legend>Choose how to pay</legend>
+        <label><input type="radio" name="payment-provider" value="stripe" checked> Card — Stripe <span id="stripe-status">(not connected yet)</span></label>
+        <label><input type="radio" name="payment-provider" value="paypal"> PayPal <span id="paypal-status">(not connected yet)</span></label>
+      </fieldset>
+      <p id="submission-instructions"></p>
+      <div class="review-actions"><button type="button" id="edit-order">Edit order</button><button type="button" id="download-order">Download summary</button><a id="complete-order" class="submit-btn" hidden></a></div>
+      <p id="submission-status" role="status"></p>
+    </section>
+    <p class="footer-note">Questions? <a href="mailto:tubacdsa@gmail.com">tubacdsa@gmail.com</a></p>
+  </div>
+  <script>
+  'use strict';
+  // Public URL of the deployed checkout Worker. Never put payment secret keys here.
+  const PAYMENT_API_URL = 'https://tdsa-checkout.tubacdsa.workers.dev';
+  const TDSA_EMAIL = 'tubacdsa@gmail.com';
+  const SHIRT_SIZES = [['s','Small'],['m','Medium'],['l','Large'],['xl','XL'],['2xl','2XL']];
+  const CATALOG = [
+    ...['black','navy'].flatMap(color => SHIRT_SIZES.map(([size,label]) => ({id:`${color}-${size}`,name:`${color === 'black' ? 'Black' : 'Navy blue'} T-shirt — ${label}`,price:2500,shirt:true,group:`${color}-shirts` }))),
+    {id:'sticker',name:'Tubac Dark Sky Sticker',price:500,group:'other-items',image:'tdsa-sticker.png',alt:'Tubac Dark Sky Association logo sticker'},
+    {id:'flashlight',name:'Red LED Flashlight',price:1000,group:'other-items',image:'red-flashlight.png',alt:'Compact red flashlight held in a hand'},
+    {id:'book',name:'The Cosmos In A Reflection',price:2000,group:'other-items',image:'cosmos-reflection.png',alt:'The Cosmos In A Reflection book cover by Terence J Lee'}
+  ];
+  const form = document.getElementById('tdsaForm');
+  const $ = id => document.getElementById(id);
+  const money = cents => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+  const addressIds = ['address1','address2','city','region','postal','country'];
+  const requiredAddressIds = ['address1','city','region','postal','country'];
+  let reviewedText = '';
+  let reviewedOrder = null;
+  let checkoutRequestId = null;
+  let checkoutBusy = false;
+  const providerNames={stripe:'Stripe',paypal:'PayPal'};
+  let availableProviders={stripe:false,paypal:false};
+  const selectedProvider=()=>document.querySelector('input[name="payment-provider"]:checked').value;
+  async function loadPaymentOptions(){
+    if(PAYMENT_API_URL)try{availableProviders=await api('/payment-options',{});}catch{availableProviders={stripe:false,paypal:false};}
+    for(const provider of Object.keys(providerNames))$(provider+'-status').textContent=availableProviders[provider]?'':'(not connected yet)';
+    if(reviewedOrder)configureSubmission();
+  }
+  for(const option of document.querySelectorAll('input[name="payment-provider"]'))option.addEventListener('change',()=>{configureSubmission();$('submission-status').textContent='Nothing has been submitted or charged yet.';});
+  for (const item of CATALOG) {
+    const row=document.createElement('div');row.className='item-row';
+    const info=document.createElement('label');info.className='item-info';info.htmlFor=item.id;
+    const price=document.createElement('span');price.className='item-price';price.textContent=money(item.price);
+    info.append(price,document.createTextNode(' '+item.name));
+    const qty=document.createElement('input');qty.type='number';qty.id=item.id;qty.name=item.id;qty.className='item-qty';qty.min='0';qty.max='10';qty.step='1';qty.value='0';qty.setAttribute('aria-label',`${item.name} quantity`);
+    if(item.image){
+      row.classList.add('pictured-item');
+      const picture=document.createElement('a');picture.className='product-picture';picture.href='assets/'+item.image;picture.target='_blank';picture.rel='noopener';picture.setAttribute('aria-label',`View ${item.name} at full size`);
+      const img=document.createElement('img');img.src=picture.href;img.alt=item.alt;img.loading='lazy';img.width=110;img.height=130;
+      if(item.id==='sticker')picture.classList.add('sticker-picture');
+      picture.append(img);row.append(picture);
+    }
+    row.append(info,qty);$(item.group).append(row);
+  }
+  function orderState() {
+    const donation=Math.round(Number($('donationAmount').value)*100);
+    const items=CATALOG.map(item=>({...item,quantity:Number($(item.id).value)})).filter(item=>item.quantity>0);
+    const merchandise=items.reduce((sum,item)=>sum+item.price*item.quantity,0);
+    const shirts=items.filter(item=>item.shirt).reduce((sum,item)=>sum+item.quantity,0);
+    const shippingRequested=merchandise>0 && form.elements.delivery.value==='ship';
+    const domestic=['united states','united states of america','usa','us'].includes($('country').value.trim().toLowerCase());
+    const quote=shippingRequested && (!domestic || shirts===0 || shirts===3);
+    const shipping=!shippingRequested || quote ? 0 : shirts===1 ? 800 : shirts===2 ? 1200 : 2000;
+    const fee=$('coverFees').checked ? Math.round((donation+merchandise+shipping)*.03) : 0;
+    return {donation,items,merchandise,shirts,shippingRequested,quote,shipping,fee,total:donation+merchandise+shipping+fee};
+  }
+  function update() {
+    const state=orderState();
+    $('delivery-section').hidden=state.merchandise===0;
+    $('shipping-address').hidden=!state.shippingRequested;
+    for (const id of addressIds) $(id).disabled=!state.shippingRequested;
+    for (const id of requiredAddressIds) $(id).required=state.shippingRequested;
+    $('shipping-note').textContent=!state.shippingRequested ? '' : state.quote ? 'We will confirm a shipping quote before payment. The total below excludes unquoted shipping.' : `Shipping: ${money(state.shipping)}.`;
+    $('donation-total').textContent=money(Number.isFinite(state.donation)?state.donation:0);
+    $('merchandise-total').textContent=money(state.merchandise);
+    $('shipping-total').textContent=state.quote?'Quote requested':money(state.shipping);
+    $('fee-total').textContent=money(Number.isFinite(state.fee)?state.fee:0);
+    $('grand-total').textContent=money(Number.isFinite(state.total)?state.total:0);
+    $('total-label').textContent=state.quote?'Subtotal before shipping':'Total';
+    $('selected-items').replaceChildren();
+    for(const item of state.items){const li=document.createElement('li');li.textContent=`${item.quantity} × ${item.name}: ${money(item.quantity*item.price)}`;$('selected-items').append(li);}
+    $('verifyEmail').setCustomValidity($('verifyEmail').value.trim().toLowerCase()!==$('email').value.trim().toLowerCase()?'The email addresses must match.':'');
+    $('order-review').hidden=true;
+    for(const button of document.querySelectorAll('.preset-btn')){const active=Number(button.dataset.amount)*100===state.donation;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));}
+  }
+  form.addEventListener('input',update);form.addEventListener('change',update);
+  for(const button of document.querySelectorAll('.preset-btn'))button.addEventListener('click',()=>{$('donationAmount').value=button.dataset.amount;update();});
+  function fail(message){$('form-error').textContent=message;$('form-error').hidden=false;}
+  function summarize(s){
+    const lines=['TDSA donation and merchandise request','',`Name: ${$('firstName').value.trim()} ${$('lastName').value.trim()}`,`Email: ${$('email').value.trim()}`,`Phone: ${$('phone').value.trim()}`,'',`General donation: ${money(s.donation)}`];
+    for(const item of s.items)lines.push(`${item.quantity} x ${item.name}: ${money(item.quantity*item.price)}`);
+    lines.push(`Merchandise subtotal: ${money(s.merchandise)}`);
+    if(s.merchandise){lines.push(`Delivery: ${s.shippingRequested?'Shipping':'Local pickup in Tubac'}`,`Shipping charge: ${s.quote?'Quote requested':money(s.shipping)}`);}
+    if(s.shippingRequested)lines.push('Ship to:',...addressIds.map(id=>$(id).value.trim()).filter(Boolean));
+    lines.push(`Additional contribution: ${money(s.fee)}`,`${s.quote?'Subtotal before shipping':'Total'}: ${money(s.total)}`);
+    if($('notes').value.trim())lines.push('','Notes:',$('notes').value.trim());
+    lines.push('','Payment status: unpaid.');return lines.join('\n');
+  }
+  function configureSubmission(){
+    const action=$('complete-order');action.hidden=false;$('payment-options').hidden=reviewedOrder.quote;
+    if(reviewedOrder.quote){
+      action.href=`mailto:${TDSA_EMAIL}?subject=${encodeURIComponent('TDSA shipping quote request')}&body=${encodeURIComponent(reviewedText)}`;
+      action.textContent='Request shipping quote by email';
+      action.removeAttribute('aria-disabled');
+      $('submission-instructions').textContent='This order needs a shipping quote before payment. Open the email request, review it and send it to TDSA. No payment is collected yet.';
+    } else {
+      const provider=selectedProvider(),name=providerNames[provider];
+      action.href='#';action.textContent=`Pay securely with ${name}`;
+      action.setAttribute('aria-disabled',String(!PAYMENT_API_URL||!availableProviders[provider]));
+      $('submission-instructions').textContent=PAYMENT_API_URL&&availableProviders[provider] ? `Continue to ${name} to enter payment details. Your donation, item selections, delivery information and total will be sent to the TDSA checkout service. Payment requires your confirmation on ${name}.` : `${name} is not connected yet. You can review and download your order now. Contact TDSA to arrange payment; this option cannot charge you yet.`;
+    }
+  }
+  function checkoutPayload(){
+    return {requestId:checkoutRequestId,firstName:$('firstName').value.trim(),lastName:$('lastName').value.trim(),email:$('email').value.trim(),phone:$('phone').value.trim(),donationCents:reviewedOrder.donation,items:reviewedOrder.items.map(i=>({id:i.id,quantity:i.quantity})),delivery:reviewedOrder.shippingRequested?'ship':'pickup',address:reviewedOrder.shippingRequested?{line1:$('address1').value.trim(),line2:$('address2').value.trim(),city:$('city').value.trim(),state:$('region').value.trim(),postalCode:$('postal').value.trim(),country:$('country').value.trim()}:null,coverFees:$('coverFees').checked,notes:$('notes').value.trim()};
+  }
+  async function api(path,body){
+    const response=await fetch(PAYMENT_API_URL.replace(/\/$/,'')+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)});
+    let data;try{data=await response.json();}catch{throw new Error('The payment service did not respond correctly. Please try again later.');}
+    if(!response.ok)throw new Error(data.error||'Unable to contact the payment service.');return data;
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();update();$('form-error').hidden=true;
+    if(!form.reportValidity())return;
+    const s=orderState();
+    if(!Number.isFinite(s.total)||s.total<50){fail('Please select an item or enter a donation of at least $0.50.');$('donationAmount').focus();return;}
+    reviewedOrder=s;checkoutRequestId=crypto.randomUUID();reviewedText=summarize(s);$('review-text').textContent=reviewedText;configureSubmission();$('submission-status').textContent='Nothing has been submitted or charged yet.';
+    $('order-review').hidden=false;$('review-heading').focus();$('order-review').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  $('edit-order').addEventListener('click',()=>{$('order-review').hidden=true;$('firstName').focus();});
+  $('download-order').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([reviewedText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='TDSA-order-summary.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  $('complete-order').addEventListener('click',async event=>{
+    if(reviewedOrder?.quote){$('submission-status').textContent='Review and send the message in your email application. Nothing is sent automatically.';return;}
+    event.preventDefault();
+    if(checkoutBusy)return;
+    const provider=selectedProvider(),name=providerNames[provider];
+    if(!PAYMENT_API_URL||!availableProviders[provider]){$('submission-status').textContent=`${name} is not connected yet. Please contact tubacdsa@gmail.com to arrange payment.`;return;}
+    checkoutBusy=true;$('complete-order').setAttribute('aria-disabled','true');$('complete-order').textContent=`Opening ${name}…`;
+    try{
+      const data=await api('/create-checkout-session',{...checkoutPayload(),provider});
+      if(data.amountTotal!==reviewedOrder.total)throw new Error('The checkout total differs from your summary. Please contact TDSA before paying.');
+      const checkout=new URL(data.url);
+      const allowed={stripe:['checkout.stripe.com'],paypal:['www.paypal.com','www.sandbox.paypal.com']};
+      if(checkout.protocol!=='https:'||checkout.username||checkout.password||!allowed[provider].includes(checkout.host))throw new Error('The checkout address could not be verified.');
+      // Keep only the payment reference and signed verification token, never contact/card details.
+      if(provider!=='stripe')sessionStorage.setItem('tdsa-'+provider,JSON.stringify({provider,reference:data.reference,state:data.state}));
+      window.location.assign(checkout.href);
+    }catch(error){$('submission-status').textContent=error.message||`Unable to open ${name}. Check your receipt before trying again.`;}
+    finally{checkoutBusy=false;configureSubmission();}
+  });
+  async function paymentResult(){
+    const params=new URLSearchParams(window.location.search);if(!params.has('checkout'))return;
+    const result=$('payment-result');result.hidden=false;
+    const provider=params.get('provider')||'stripe',name=providerNames[provider];
+    if(!name){result.textContent='Unknown payment option. Please contact TDSA.';return;}
+    if(params.get('checkout')==='cancelled'){result.textContent=`${name} checkout was cancelled. You can start a new order below. If you are unsure whether payment completed, contact TDSA before paying again.`;return;}
+    if(params.get('checkout')!=='success'||!PAYMENT_API_URL){result.textContent=`Payment has not been verified on this page. Please check your ${name} receipt or contact TDSA before paying again.`;return;}
+    result.textContent=`Checking your payment with ${name}…`;
+    try{
+      let data;
+      if(provider==='stripe'){
+        if(!params.get('session_id'))throw new Error();
+        data=await api('/session-status',{sessionId:params.get('session_id')});
+      }else{
+        const pending=JSON.parse(sessionStorage.getItem('tdsa-'+provider)||'null');
+        if(!pending||pending.provider!==provider)throw new Error();
+        if(provider==='paypal'&&params.get('token')!==pending.reference)throw new Error();
+        data=await api('/provider-status',pending);
+      }
+      result.textContent=data.paymentStatus==='paid' ? `${data.liveMode?'Payment received':name+' TEST payment completed'} — ${money(data.amountTotal)}. Thank you for supporting TDSA. Please keep your ${name} receipt.` : `Payment is not marked paid yet. Please check your ${name} receipt or contact TDSA before paying again.`;
+    }catch{result.textContent=`We could not verify payment here. Please check your ${name} receipt or contact TDSA before paying again.`;}
+  }
+  void loadPaymentOptions();
+  void paymentResult();
+  update();
+  </script>
+</body>
+</html>
