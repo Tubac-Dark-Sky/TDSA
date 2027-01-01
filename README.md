@@ -2,7 +2,7 @@
 
 Build, publish, and maintain the TDSA website and its donation/merchandise checkout.
 
-**Documentation date: January 1, 2027.** This guide describes the existing implementation, including the setup problems resolved during deployment.
+**Documentation date: January 1, 2027.** 
 
 ## 1. What runs where
 
