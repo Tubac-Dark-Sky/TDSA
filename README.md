@@ -17,7 +17,21 @@ Build, publish, and maintain the TDSA website and its donation/merchandise check
 
 The website is plain HTML/CSS/JavaScript. **There is no website compilation step, framework, or npm build command.** Uploading the site files publishes them through GitHub Pages. The checkout service is deployed separately.
 
-The combined form uses **Stripe Checkout**, not Stripe Payment Links. This preserves one payment for the customer's chosen donation, merchandise, and shipping. It requires a private checkout service because a Stripe secret key cannot be placed in public HTML.
+The combined form uses **Stripe Checkout**. This preserves one payment for the customer's chosen donation, merchandise, and shipping. It requires a private checkout service because a Stripe secret key cannot be placed in public HTML.
+
+### Cloudflare's role in checkout
+
+Cloudflare runs the **private checkout service between the website and Stripe**:
+
+1. **GitHub Pages displays the form** and calculates the customer's order summary in the browser.
+2. **Cloudflare receives the order**, validates the selections, and recalculates merchandise prices, shipping, and the optional 3% contribution. The server's calculation prevents a customer from changing the browser's total to pay a different price.
+3. Using the **Stripe secret key stored privately in Cloudflare**, the Worker asks Stripe to create a Checkout Session for the validated amount and returns its checkout address to the browser.
+4. **Stripe collects payment** on its secure checkout page. Card details go to Stripe; they are not collected by the GitHub website or the Worker.
+5. When the customer returns, **Cloudflare asks Stripe for the payment status**. The website reports payment received only after Stripe confirms it. A return URL alone is not proof of payment.
+
+Cloudflare handles the checkout logic; **Stripe handles card details and money**. Stripe pays the available funds to the bank account configured in TDSA's Stripe account. Cloudflare does not hold those funds.
+
+For this combined custom donation/merchandise form, a private service is essential. Cloudflare is the service provider chosen for this implementation. GitHub Pages serves static files and cannot run this private server-side code or safely hold a Stripe secret key.
 
 ### Current payment status
 
