@@ -32,13 +32,13 @@ The combined form uses **Stripe Checkout**, not Stripe Payment Links. This prese
 The current local website source is:
 
 ```text
-/Users/soazdsn/Documents/Codex/2026-10-30/co/outputs/tubac_dark_sky_refresh
+tubac_dark_sky_refresh
 ```
 
 The checkout source is in a separate local directory:
 
 ```text
-/Users/soazdsn/Documents/Codex/2026-10-30/co/outputs/TDSA_Stripe_Setup
+TDSA_Stripe_Setup
 ```
 
 Retain both directories when making a complete backup. The GitHub website repository alone does not necessarily contain the checkout source.
@@ -85,9 +85,9 @@ TDSA_Stripe_Setup/
     └── providers.mjs
 ```
 
-The alternative-provider module must remain beside the main Worker module because it is imported, even while Stripe is the only connected provider. Its presence does not activate PayPal or Square.
+The alternative-provider module must remain beside the main Worker module because it is imported, even while Stripe is the only connected provider. Its presence does not activate PayPal.
 
-Do not publish backup files such as `index.html~`, `.DS_Store`, preview screenshots, `node_modules`, `.wrangler`, `.env`, `.dev.vars`, the donor spreadsheet, or authentication files. The spreadsheet includes private information that is not part of the public donor page.
+Do not publish files such as `node_modules`, `.wrangler`, `.env`, `.dev.vars`, the donor spreadsheet, or authentication files. The spreadsheet includes private information that is not part of the public donor page.
 
 ## 3. Accounts and local tools
 
@@ -103,7 +103,7 @@ You need:
 
 ### Node and Wrangler versions
 
-The deployment worked with **Node.js 22.14.0 and Wrangler 4.172.1**. Updating Wrangler to 4.177.0 introduced a requirement for Node.js 22.19.0 or later, so this project returned to the working Wrangler version.
+The deployment worked with **Node.js 22.14.0 and Wrangler 4.172.1**. 
 
 For a reproducible rebuild using the existing toolchain, open the checkout source directory and run:
 
@@ -142,7 +142,7 @@ If you already have a clone, use that directory instead. Do not clone another re
 
 The prepared source directory also contains a few old backup/preview files. Copy the website files listed above, rather than indiscriminately uploading every file in that directory.
 
-### Preview on the Mac
+### Preview on Mac
 
 From the website directory:
 
@@ -315,7 +315,7 @@ npx wrangler secret put STRIPE_SECRET_KEY
 
 `STRIPE_SECRET_KEY` is the variable's literal name. **Do not replace it with your key in the command.** Paste the actual key only at the hidden **Enter a secret value** prompt.
 
-Save a new key in a password manager. Live secret values might not be available to reveal again later. Never place a secret in HTML, GitHub, this README, screenshots, or chat. If you lose a live key, create a replacement and install it through the same prompt; revoke an old unused key after confirming nothing else depends on it.
+Save a new key in a password manager. Live secret values will not be available to reveal again later. Never place a secret in HTML, GitHub, this README, screenshots, or chat. If you lose a live key, create a replacement and install it through the same prompt; revoke an old unused key after confirming nothing else depends on it.
 
 ### 7.3 Connect the form to the Worker
 
